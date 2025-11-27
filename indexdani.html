@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pesan Cinta</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Handlee&family=Sriracha&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/typeit@8.7.0/dist/index.umd.js"></script>
+<style>
+  body { margin:0; font-family:'Montserrat',sans-serif; background:#000; color:#fff; overflow-x:hidden; }
+  .background-overlay { position:fixed;top:0;left:0;width:100%;height:100%;background:url('https://htmlku.com/0/wp.jpg') no-repeat center center fixed; background-size:cover; opacity:0.4; z-index:0; }
+  
+  .kotak { 
+    margin:100px auto; 
+    background:rgba(248,225,233,0.05); 
+    backdrop-filter:blur(5px); 
+    border-radius:20px; 
+    padding:20px; 
+    max-width:400px; 
+    text-align:center; 
+  }
+
+  .letter { 
+    background:rgba(224,217,221,0.2); 
+    border-radius:6px; 
+    padding:15px; 
+    position:relative; 
+    color:#fff;
+    opacity:0.9;
+  }
+
+  .reset button { padding:10px 20px; font-size:16px; border-radius:30px; border:none; cursor:pointer; }
+  .sembunyi { display:none; }
+  .hati { position:fixed; width:20px; height:20px; opacity:0.6; animation:ngelayang 7s ease-in-out forwards; }
+
+  @keyframes ngelayang { 0%{transform:translateY(100vh);} 100%{transform:translateY(-100vh);} }
+
+  .tombol { margin-top:20px; }
+
+  /* Tombol Love Estetik */
+  .love-button {
+    padding:10px 20px;
+    font-size:16px;
+    border-radius:30px;
+    border:2px solid #d46a84;
+    background:rgba(212,106,132,0.2);
+    color:#fff;
+    cursor:pointer;
+    transition: all 0.3s ease;
+  }
+
+  .love-button:hover {
+    background:rgba(212,106,132,0.8);
+    transform:scale(1.1);
+    box-shadow:0 0 15px rgba(212,106,132,0.7);
+  }
+</style>
+</head>
+<body>
+
+<div class="background-overlay"></div>
+
+<!-- Halaman 1: Envelope -->
+<div id="hal1" class="kotak">
+  <p style="margin-bottom:10px; font-size:16px; color:#fff; opacity:0.8;">Tekan "Love" 💖</p>
+  <div id="envelope" class="letter">
+    <p>untuk monikkk! 😍</p>
+  </div>
+  <div class="reset">
+    <button class="love-button" onclick="bukaEnvelope()">Love</button>
+  </div>
+</div>
+
+<!-- Halaman 3: Pesan Akhir -->
+<div id="hal3" class="kotak sembunyi">
+  <div id="containerPesan">
+    <p id="teksCinta"></p>
+    <p id="pesanAkhir"></p>
+    <p id="teksLucu"></p>
+  </div>
+  <div class="tombol">
+    <button onclick="balasWa()">Balas</button>
+  </div>
+</div>
+
+<audio id="linkmp3" src="https://feeldreams.github.io/audio/thousand.mp3"></audio>
+
+<script>
+const txtHeader = "<b>akuu mau ngomong sesuatu ke kamuu";
+const txtPesanUtama = "Maaff yaaa kalo aku udah bikin kamuu ovt kamu ovt juga karena sayang aku kann,kamuu gamau kehilangan akuu kann hehehe aku beruntung banget punya kamu. Makasih ya udah selalu ada untuk aku 🫂";
+const txtTambahan = "<b>I <span style='color:pink'>love</span> uu always 💕</b>";
+
+const audio = document.getElementById('linkmp3');
+
+function bukaEnvelope() {
+  try { audio.play(); } catch(e){}
+  document.getElementById('hal1').classList.add('sembunyi');
+  document.getElementById('hal3').classList.remove('sembunyi');
+  mulaiHal3();
+}
+
+function mulaiHal3() {
+  new TypeIt("#teksCinta", { strings: txtHeader, speed:28, afterComplete:()=>{
+    new TypeIt("#pesanAkhir", { strings: txtPesanUtama, speed:27, afterComplete:()=>{
+      new TypeIt("#teksLucu", { strings: txtTambahan, speed:28 }).go();
+      setInterval(hatiJatuh, 220);
+    }}).go();
+  }}).go();
+}
+
+function hatiJatuh() {
+  const hati = document.createElement('div');
+  hati.className = 'hati';
+  hati.style.left = Math.random()*100+'vw';
+  hati.innerHTML = "💖";
+  hati.addEventListener('animationend', ()=>hati.remove());
+  document.body.appendChild(hati);
+}
+
+function balasWa() {
+  const text = "Taqabbalallahu minna wa minkum, minal 'aidin wal faizin!";
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+}
+</script>
+
+</body>
+</html>
